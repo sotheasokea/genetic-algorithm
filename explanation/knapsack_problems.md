@@ -17,7 +17,7 @@ There are 8 items. Each item has a weight and a value, and each item can be take
 | 7    | 5      | 9     |
 | 8    | 14     | 28    |
 
-The Python implementation is stored separately at **`../code/knapsack_problems.py`**. This document explains the program; it intentionally does not reproduce the full source code.
+The Python implementation is stored separately at [../code/knapsack_problems.py](../code/knapsack_problems.py). This document explains the program; it intentionally does not reproduce the full source code.
 
 ## 1. Problem representation
 

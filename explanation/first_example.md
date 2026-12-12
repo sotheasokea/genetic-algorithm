@@ -8,7 +8,7 @@ of:
 $$f(x)=3x^2, \qquad 0 \leq x \leq 31$$
 
 The Python implementation is stored separately at
-**`../code/first_example.py`**. This document explains the program; it
+[../code/first_example.py](../code/first_example.py). This document explains the program; it
 intentionally does not reproduce the full source code.
 
 ## 1. Problem representation
@@ -188,8 +188,8 @@ Genetic Algorithm/
     └── first_example.md
 ```
 
-The Python source file is located at **`../code/first_example.py`**
-relative to this Markdown file.
+The Python source file is located at
+[../code/first_example.py](../code/first_example.py) relative to this Markdown file.
 
 To run the program, open a terminal in the `Genetic Algorithm` folder
 and execute:
@@ -198,8 +198,8 @@ and execute:
 python code/first_example.py
 ```
 
-The source code is maintained separately in **`code/first_example.py`**;
-refer to that file for the implementation.
+The source code is maintained separately in
+[code/first_example.py](../code/first_example.py); refer to that file for the implementation.
 
 ## 7. Points to remember
 

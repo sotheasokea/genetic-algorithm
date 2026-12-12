@@ -9,7 +9,7 @@ Implement a Genetic Algorithm (GA) in Python to solve two very similar problems:
 
 The two programs use the same approach. The only difference is what the fitness function counts.
 
-The Python implementations are stored separately at **`../code/one_max.py`** and **`../code/zero_max.py`**. This document explains both programs; it intentionally does not reproduce the full source code.
+The Python implementations are stored separately at [../code/one_max.py](../code/one_max.py) and [../code/zero_max.py](../code/zero_max.py). This document explains both programs; it intentionally does not reproduce the full source code.
 
 ## 1. Problem representation
 

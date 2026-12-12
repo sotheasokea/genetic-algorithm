@@ -8,7 +8,7 @@ $$f(x,y)=x^2-xy+y^2, \qquad 0 \leq x \leq 15, \quad 0 \leq y \leq 15$$
 
 where $x$ and $y$ are integers.
 
-The Python implementation is stored separately at **`../code/maximize_function_two_vaariables.py`**. This document explains the program; it intentionally does not reproduce the full source code.
+The Python implementation is stored separately at [../code/maximize_function_two_variables.py](../code/maximize_function_two_variables.py). This document explains the program; it intentionally does not reproduce the full source code.
 
 ## 1. Problem representation
 
@@ -125,7 +125,7 @@ Organize the files in these separate folders:
 ```text
 Genetic Algorithm/
 ├── code/
-│   └── maximize_function_two_vaariables.py
+│   └── maximize_function_two_variables.py
 └── explanation/
     └── maximize_function_two_vaariables.md
 ```
@@ -133,7 +133,7 @@ Genetic Algorithm/
 To run the program, open a terminal in the `Genetic Algorithm` folder and execute:
 
 ```bash
-python code/maximize_function_two_vaariables.py
+python code/maximize_function_two_variables.py
 ```
 
 ## 7. Points to remember
