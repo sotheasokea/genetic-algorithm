@@ -4,7 +4,7 @@ Evolve a random string of letters until it matches a target word such as GENETIC
 import random
 
 TARGET_WORD = "GENETIC"
-POPULATION_SIZE = 20
+POPULATION_SIZE = 100
 CHROMOSOME_SIZE = 49
 GENERATION = 1000
 MUTATION_RATE = 0.01
@@ -49,7 +49,7 @@ def selection(population):
 def crossover(parent1, parent2):
   point = random.randint(1, CHROMOSOME_SIZE - 1)
   ch1 = parent1[:point] + parent2[point:]
-  ch2 = parent2[:point] + parent2[point:]
+  ch2 = parent2[:point] + parent1[point:]
 
   return ch1, ch2
 
@@ -72,6 +72,8 @@ def main_genetic_algorithm():
       key=lambda chr: fitness(chr)
     )
     print(f"Generation {generation+1} chromosome={best} word={decode(best)} fitness={fitness(best)-1}")
+    if fitness(best)-1 == 7:
+      break
     new_population = [best]
     while len(new_population) < POPULATION_SIZE:
       parent1, parent2 = selection(population)
