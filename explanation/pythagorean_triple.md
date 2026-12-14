@@ -124,6 +124,8 @@ $$3^2+4^2=9+16=25=5^2$$
 
 Other triples in the range are possible too, including $(5,12,13)$ and $(8,15,17)$. The program does not require $a \leq b$, so swapping the two legs of a triple is also valid.
 
+There are many valid answers, but this program searches for one, not all of them. It stops early when the best chromosome in a generation has fitness 0, so the printed answer is the first exact triple it finds.
+
 **Important:** A Genetic Algorithm is stochastic. The initial population, parent selection, crossover points and mutations are random, so a run may not find an exact triple. A fitness of 0 indicates success; a nonzero fitness means the best candidate found is not an exact solution.
 
 ## 6. How to run the exercise
