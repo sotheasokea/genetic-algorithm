@@ -3,10 +3,10 @@ Evolve a 12-bit string with as many 1s as possible, but with no two 1s next to e
 '''
 import random
 
-POPULATION_SIZE = 6
+POPULATION_SIZE = 10
 CHROMOSOME_SIZE = 12
-GENERATION = 20
-MUTATION_RATE = 0.01
+GENERATION = 100
+MUTATION_RATE = 0.1
 
 #INITIAL POPULATION
 def init_population():
@@ -17,19 +17,20 @@ def init_population():
 
 #FITNESS FUNCTION
 def fitness(chromosome):
-  consective_1 = 10**(chromosome.count("11"))
+  consective_1 = sum(
+    1 for i in range(len(chromosome)-1) if chromosome[i] == '1' and chromosome[i+1] == '1'
+  )
   n = chromosome.count("1")
-  if n > 6:
-    return 10**6
-  fit_val = abs(n - consective_1)
-  return fit_val
+  score = n - 2*consective_1
+  cost  = CHROMOSOME_SIZE//2 - score
+  return cost
 
 #ROULETTE WHEEL SELECTION
 def selection(population):
   fitness_value = [
     fitness(chr) for chr in population
   ]
-  fitness_value_inv = [ 1/f for f in fitness_value]
+  fitness_value_inv = [ 1/(f+1) for f in fitness_value]
   return random.choices(
     population,
     weights=fitness_value_inv,
