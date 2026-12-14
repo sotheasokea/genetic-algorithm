@@ -47,7 +47,7 @@ def selection(population):
 
 #SINGLE-POINT CROSSOVER
 def crossover(parent1, parent2):
-  point = random.randint(1, CHROMOSOME_SIZE - 1)
+  point = random.randint(1, len(TARGET_WORD))*7
   ch1 = parent1[:point] + parent2[point:]
   ch2 = parent2[:point] + parent1[point:]
 
