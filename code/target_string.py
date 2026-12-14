@@ -3,10 +3,11 @@ Evolve a random string of letters until it matches a target word such as GENETIC
 '''
 import random
 
-TARGET_WORD = "GENETIC"
+TARGET_WORD = input("Enter a word: ") #"GENETIC"
+BITS_PER_CHAR = 7
 POPULATION_SIZE = 100
-CHROMOSOME_SIZE = 49
-GENERATION = 1000
+CHROMOSOME_SIZE = BITS_PER_CHAR*len(TARGET_WORD)
+GENERATION = 1000 #if len(TARGET_WORD) < 10 else 10000
 MUTATION_RATE = 0.01
 
 #INITIAL POPULATION
@@ -27,7 +28,7 @@ def decode(chromosome):
 
 #FITNESS FUNCTION
 def fitness(chromosome):
-  score = 1
+  score = 0
   str = decode(chromosome)
   for i in range(len(TARGET_WORD)):
     if str[i] == TARGET_WORD[i]:
@@ -37,7 +38,7 @@ def fitness(chromosome):
 #ROULETTE WHEEL SELECTION
 def selection(population):
   fitness_value = [
-    fitness(chr) for chr in population
+    fitness(chr)+1 for chr in population
   ]
   return random.choices(
     population,
@@ -71,8 +72,8 @@ def main_genetic_algorithm():
       population,
       key=lambda chr: fitness(chr)
     )
-    print(f"Generation {generation+1} chromosome={best} word={decode(best)} fitness={fitness(best)-1}")
-    if fitness(best)-1 == 7:
+    print(f"Generation {generation+1} chromosome={best} word={decode(best)} fitness={fitness(best)}")
+    if fitness(best) == len(TARGET_WORD):
       break
     new_population = [best]
     while len(new_population) < POPULATION_SIZE:
@@ -90,7 +91,8 @@ def main_genetic_algorithm():
 
   print("--------------- Answer ------------------")
   print("Chromosome:",best)
-  print("Word:",decode(best))
-  print("Fitness:",fitness(best)-1)
+  print("target word:", TARGET_WORD)
+  print("Generate Word:",decode(best))
+  print("Fitness:",fitness(best))
 
 main_genetic_algorithm()
