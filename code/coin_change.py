@@ -35,7 +35,7 @@ def fitness(chromosome):
   c1, c5, c10, c25 = decode(chromosome)
   total_coin, total_value = total(chromosome)
   error = abs(total_value - 63)
-  return error*100 + total_coin
+  return error*10 + total_coin
 
 #roulette wheel selection
 def selection(population):
