@@ -6,7 +6,7 @@ COIN_BIT = 3
 POPULATION_SIZE = 50
 GENERATION = 500
 CHROMOSOME_SIZE = 4*COIN_BIT
-MUTATION_RATE = 0.05
+MUTATION_RATE = 0.1
 
 #initial population
 def create_population():
