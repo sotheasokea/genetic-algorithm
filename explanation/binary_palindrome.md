@@ -65,7 +65,13 @@ For `011001100110`, all mirrored pairs match, each half has 3 ones, and the tota
 
 ### Step 3: Selection --- Roulette Wheel Selection
 
-The program shifts the fitness scores so the lowest score has a selection weight of 1. Chromosomes with higher fitness then have higher weights and are more likely to be selected. Two parents are selected, and the same chromosome may be chosen more than once.
+The fitness function can return negative scores, but roulette-wheel selection needs non-negative weights. The program shifts every score using:
+
+$$
+\text{weight}=\text{fitness}-\text{lowest fitness}+1
+$$
+
+This makes the lowest weight exactly 1 and keeps all other weights positive, even when the original fitness scores are negative. For example, scores of $-3$, $0$, and $4$ become weights of $1$, $4$, and $8$. Higher-fitness chromosomes therefore remain more likely to be selected. The program selects two parents, and the same chromosome may be chosen more than once.
 
 ### Step 4: Crossover --- Single-point crossover
 
