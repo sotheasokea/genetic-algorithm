@@ -4,7 +4,7 @@ import random
 POPULATION_SIZE = 50
 CHROMOSOME_SIZE = 12
 GENERATION = 200
-MUTATION_RATE = 0.01
+MUTATION_RATE = 0.05
 
 #initial population
 def create_population():
@@ -91,5 +91,10 @@ def main_genetic_algorithm():
   )
   print(f"chromosome: {best}")
   print(f"{best[:6]}  {best[6:]}")
+  for i in range(CHROMOSOME_SIZE // 2):
+    if best[i] != best[-1 - i]:
+        print("Not Binary Palindrome")
+        return;
+  print("Binary Palindrome")
 
 main_genetic_algorithm()
