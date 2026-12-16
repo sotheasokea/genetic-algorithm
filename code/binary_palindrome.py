@@ -18,16 +18,22 @@ def fitness(chromosome):
   back  = chromosome[6:]
   score = 0
   for i in range(6):
-    if front[i] == back[-i:]:
+    if front[i] == back[5-i]:
       score += 1
     else:
       score -= 1
   if front.count('1') <= 3:
     score += front.count('1')
+  else:
+    score -= front.count('1') -3
   if back.count('1')  <= 3:
     score += back.count('1')
+  else:
+    score -= back.count('1') -3
   if front.count('1') + back.count('1') <= 6:
     score += front.count('1') + back.count('1')
+  else:
+    score -= front.count('1') + back.count('1') -6
   return score
 
 #roulette wheel selection
@@ -35,6 +41,9 @@ def selection(population):
   fitness_value = [
     fitness(chr)+1 for chr in population
   ]
+  scores = [fitness(c) for c in population]
+  low = min(scores)
+  fitness_value = [s - low + 1 for s in scores]
   return random.choices(
     population,
     weights=fitness_value,
