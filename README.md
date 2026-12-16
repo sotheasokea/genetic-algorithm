@@ -42,6 +42,7 @@ Each explanation describes the problem, chromosome representation, fitness funct
 | [Knapsack problem](explanation/knapsack_problems.md) | Choosing items under a weight limit |
 | [Coin change](explanation/coin_change.md) | Making a target amount with as few coins as possible |
 | [Chinese remainder puzzle](explanation/chinese_remainder_puzzle.md) | Finding an integer that satisfies three simultaneous remainder conditions |
+| [Binary palindrome](explanation/binary_palindrome.md) | Evolving a 12-bit palindrome with exactly six ones |
 
 Implementations are in the matching files under [`code/`](code/).
 
