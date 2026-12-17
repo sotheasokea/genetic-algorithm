@@ -48,7 +48,7 @@ def selection(population):
 def crossover(p1, p2):
   point = random.randint(1, CHROMOSOME_SIZE-1)
   ch1   = p1[:point] + p2[point:]
-  ch2   = p2[:point] + p2[point:]
+  ch2   = p2[:point] + p1[point:]
   return ch1, ch2
 
 #mutation
