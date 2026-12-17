@@ -1,9 +1,10 @@
 '''Find the largest number below 1000 whose digits add up to 15. Use a 10-bit chromosome and penalize numbers of 1000 or more or with the wrong digit sum.'''
+
 import random
 
-POPULATION_SIZE = 2
+POPULATION_SIZE = 50
 CHROMOSOME_SIZE = 10
-GENERATION = 50
+GENERATION = 100
 MUTATION_RATE = 0.05
 
 #initial population
@@ -27,10 +28,11 @@ def fitness(chromosome):
   decimal = decode(chromosome)
   str_decimal = str(decimal)
   total = total_digit_sum(str_decimal)
+  distance = abs(total - 15)
+  if total == 0 or decimal >= 1000:
+    return 1000 + decimal
   
-  if total == 0:
-    return 10**6
-  return abs(total - 15)
+  return  1000*distance + (999 - decimal)
 
 #roulette wheel selection
 def selection(population):
