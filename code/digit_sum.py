@@ -2,10 +2,10 @@
 
 import random
 
-POPULATION_SIZE = 50
+POPULATION_SIZE = 80
 CHROMOSOME_SIZE = 10
 GENERATION = 100
-MUTATION_RATE = 0.1
+MUTATION_RATE = 0.25
 
 #initial population
 def create_population():
@@ -29,8 +29,8 @@ def fitness(chromosome):
   str_decimal = str(decimal)
   total = total_digit_sum(str_decimal)
   distance = abs(total - 15)
-  if total == 0 or decimal >= 1000:
-    return 1000 + decimal
+  if decimal >= 1000:
+    return 10**6 + decimal
   
   return  1000*distance + (999 - decimal)
 
@@ -61,7 +61,7 @@ def mutation(chromosome):
       mutated_chr += '1' if gene == '0' else '0'
     else:
       mutated_chr += gene
-  return mutated_chr if fitness(mutated_chr) <= fitness(chromosome) else chromosome
+  return mutated_chr
 
 #main genetic algorithm
 def main_genetic_algorithm():
@@ -71,7 +71,7 @@ def main_genetic_algorithm():
       population,
       key=lambda chr: fitness(chr)
     )
-    print(f"Generation {generation} number: {decode(best)} fitness: {fitness(best)}")
+    print(f"Generation {generation+1} number: {decode(best)} fitness: {fitness(best)}")
     new_population = [best]
     while len(new_population) < POPULATION_SIZE:
       p1, p2 = selection(population)
