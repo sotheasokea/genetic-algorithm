@@ -5,7 +5,7 @@ import random
 POPULATION_SIZE = 50
 CHROMOSOME_SIZE = 10
 GENERATION = 100
-MUTATION_RATE = 0.05
+MUTATION_RATE = 0.1
 
 #initial population
 def create_population():
@@ -61,7 +61,7 @@ def mutation(chromosome):
       mutated_chr += '1' if gene == '0' else '0'
     else:
       mutated_chr += gene
-  return mutated_chr
+  return mutated_chr if fitness(mutated_chr) <= fitness(chromosome) else chromosome
 
 #main genetic algorithm
 def main_genetic_algorithm():
