@@ -2,8 +2,8 @@
 
 import random
 
-NUMBERS = [3, -7, 2, -8, 5, 4, 6, -1, 9, 10]
-TARGET_NUMBER = 37
+NUMBERS = [3, -7, 2, -8, 5, 4, 6, -1, 9, 10] # this can be change
+TARGET_NUMBER = 37  # this can be change 
 CHROMOSOME_SIZE = 10
 POPULATION_SIZE = 20
 GENERATION = 50
