@@ -5,7 +5,7 @@ import math
 POPULATION_SIZE = 50
 CHROMOSOME_SIZE = 10
 GENERATION = 100
-MUTATION_RATE = 0.2
+MUTATION_RATE = 0.1
 
 #initial population
 def create_population():
