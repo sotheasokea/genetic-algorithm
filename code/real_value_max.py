@@ -24,19 +24,19 @@ def decode(chromosome):
 #fitness
 def fitness(chromosome):
   number = decode(chromosome)
-  if number > 20 or math.sin(number) < 0:
+  if number > 20:
     return 0
   return number*math.sin(number)
     
 
 #roulette wheel selection
 def selection(population):
-  score = [
-    fitness(chr)+1 for chr in population
-  ]
+  scores = [fitness(chromosome) for chromosome in population]
+  minimum = min(scores)
+  weights = [score - minimum + 1 for score in scores]
   return random.choices(
     population,
-    weights=score,
+    weights=weights,
     k = 2
   )
 
