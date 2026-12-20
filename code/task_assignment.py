@@ -2,11 +2,10 @@
 import random
 
 POPULATION_SIZE = 20
-CHROMOSOME_SIZE = 8
-GENERATION = 50
-MUTATION_RATE = 0.05
 TASK = [5, 10, 8, 2, 8, 9, 7, 1]
-TOTAL_WORKING = sum(TASK)
+CHROMOSOME_SIZE = len(TASK)
+GENERATION = 100
+MUTATION_RATE = 0.05
 WORKERS = 3
 
 #initial population
@@ -20,7 +19,7 @@ def total_working_hours(chromosome):
   worker0_hours = 0
   worker1_hours = 0
   worker2_hours = 0
-  for i in range(len(chromosome)):
+  for i in range(CHROMOSOME_SIZE):
     if chromosome[i] == 0:
       worker0_hours += TASK[i]
     elif chromosome[i] == 1:
