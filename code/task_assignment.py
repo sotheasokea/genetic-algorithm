@@ -33,7 +33,7 @@ def total_working_hours(chromosome):
 def fitness(chromosome):
   worker0_hours, worker1_hours, worker2_hours = total_working_hours(chromosome)
   max_one_worker = max(worker0_hours, max(worker1_hours, worker2_hours))
-  return abs(TOTAL_WORKING//3 - max_one_worker)
+  return max_one_worker
 
 #roulette wheel selection
 def selection(population):
@@ -86,13 +86,18 @@ def main_genetic_algorithm():
       ch1, ch2 = crossover(p1, p2)
       ch1 = mutation(ch1)
       ch2 = mutation(ch2)
-      new_population.append([ch1, ch2])
+      new_population.extend([ch1, ch2])
     population = new_population[:POPULATION_SIZE]
   best = min(
     population,
     key=lambda chr: fitness(chr)
   )
+  print("\n----------- Genetic Algorithm -----------")
+  print("Task hours:",TASK)
   print("Chromosome:",best)
-  print("Total working hours: (worker0, worker1, worker2) =",total_working_hours(best))
+  print("Total working hours:")
+  w0, w1, w2 = total_working_hours(best)
+  print(f"worker0 : {w0} hours, worker1 : {w1} hours, worker2 : {w2} hours")
+  print("Busiest worker hours: ",max(w0, max(w1, w2)),"hours")
 
 main_genetic_algorithm()
