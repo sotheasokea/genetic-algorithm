@@ -3,10 +3,10 @@
 import random
 
 NUMBER_BITS = 4
-POPULATION_SIZE = 20
+POPULATION_SIZE = 50
 CHROMOSOME_SIZE = 10*NUMBER_BITS
-MUTATION_RATE = 0.1
-GENERATION = 100
+MUTATION_RATE = 0.15
+GENERATION = 500
 
 #initial population
 def init_population():
@@ -29,20 +29,20 @@ def fitness(chromosome):
   score = 0
   max = num_list[0]
   for i in range(1, len(num_list)):
-    if max < num_list[i]:
+    if max <= num_list[i]:
       score += 1
       max = num_list[i]
     else:
-      score -= 1
+      score -= 10
   for num in num_list:
     if num > 9:
-      score -= (num - 9)
+      score -= num
   return score
 
 #tournament selection
 def tournament_selection(population):
   
-  chosen_indices = random.sample(range(len(population)), 3)
+  chosen_indices = random.sample(range(len(population)), 5)
   best_index = chosen_indices[0]
   best_score = fitness(population[best_index])
   for i in chosen_indices[1:]:
@@ -95,9 +95,9 @@ def main_genetic_algorithm():
     print(f"Generation-{generation+1} list: {decode(best)} fitness: {fitness(best)}")
     new_population = [best]
     while len(new_population) < POPULATION_SIZE:
-      # p1 = selection(population)
-      # p2 = selection(population)
-      p1, p2 = roulette_wheel_selection(population)
+      p1 = tournament_selection(population)
+      p2 = tournament_selection(population)
+      # p1, p2 = roulette_wheel_selection(population)
       ch1, ch2 = crossover(p1, p2)
       ch1= mutation(ch1)
       ch2= mutation(ch2)
