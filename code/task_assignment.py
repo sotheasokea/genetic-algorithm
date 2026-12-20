@@ -1,0 +1,98 @@
+'''Task assignment,Assign 8 tasks with different durations to 3 workers so the busiest worker has the least work. Integer encoding, minimizing the maximum'''
+import random
+
+POPULATION_SIZE = 20
+CHROMOSOME_SIZE = 8
+GENERATION = 50
+MUTATION_RATE = 0.05
+TASK = [5, 10, 8, 2, 8, 9, 7, 1]
+TOTAL_WORKING = sum(TASK)
+WORKERS = 3
+
+#initial population
+def create_population():
+  return [
+    [random.randint(0,2) for _ in range(CHROMOSOME_SIZE)] for _ in range(POPULATION_SIZE)
+  ]
+
+#calculate total working hours
+def total_working_hours(chromosome):
+  worker0_hours = 0
+  worker1_hours = 0
+  worker2_hours = 0
+  for i in range(len(chromosome)):
+    if chromosome[i] == 0:
+      worker0_hours += TASK[i]
+    elif chromosome[i] == 1:
+      worker1_hours += TASK[i]
+    elif chromosome[i] == 2:
+      worker2_hours += TASK[i]
+  return worker0_hours, worker1_hours, worker2_hours
+
+#fitness
+def fitness(chromosome):
+  worker0_hours, worker1_hours, worker2_hours = total_working_hours(chromosome)
+  max_one_worker = max(worker0_hours, max(worker1_hours, worker2_hours))
+  return abs(TOTAL_WORKING//3 - max_one_worker)
+
+#roulette wheel selection
+def selection(population):
+  scores = [
+    fitness(chr)+1 for chr in population
+  ]
+  weight = [
+    1/s for s in scores
+  ]
+  return random.choices(
+    population,
+    weights=weight,
+    k=2
+  )
+
+#single-point crossover
+def crossover(p1, p2):
+  point = random.randint(1, CHROMOSOME_SIZE-1)
+  ch1 = p1[:point] + p2[point:]
+  ch2 = p2[:point] + p1[point:]
+  return ch1, ch2
+
+#mutation
+def mutation(chromosome):
+  mutated_chr = []
+  for gene in chromosome:
+    if random.random() < MUTATION_RATE:
+      if gene == 0:
+        mutated_chr.append(random.randint(1,2))
+      elif gene == 1:
+        mutated_chr.append(int(random.choice("02")))
+      elif gene == 2:
+        mutated_chr.append(random.randint(0, 1))
+    else:
+      mutated_chr.append(gene)
+  return mutated_chr
+
+#main genetic algorithm
+def main_genetic_algorithm():
+  population = create_population()
+  for generation in range(GENERATION):
+    best = min(
+      population,
+      key=lambda chr: fitness(chr)
+    )
+    print(f"Generation {generation+1} Chromosome: {best} fitness: {fitness(best)}")
+    new_population = [best]
+    while len(new_population) < POPULATION_SIZE:
+      p1, p2 = selection(population)
+      ch1, ch2 = crossover(p1, p2)
+      ch1 = mutation(ch1)
+      ch2 = mutation(ch2)
+      new_population.append([ch1, ch2])
+    population = new_population[:POPULATION_SIZE]
+  best = min(
+    population,
+    key=lambda chr: fitness(chr)
+  )
+  print("Chromosome:",best)
+  print("Total working hours: (worker0, worker1, worker2) =",total_working_hours(best))
+
+main_genetic_algorithm()
