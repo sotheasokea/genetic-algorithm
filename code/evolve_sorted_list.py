@@ -3,10 +3,10 @@
 import random
 
 NUMBER_BITS = 4
-POPULATION_SIZE = 50
+POPULATION_SIZE = 100
 CHROMOSOME_SIZE = 10*NUMBER_BITS
-MUTATION_RATE = 0.15
-GENERATION = 500
+MUTATION_RATE = 0.05
+GENERATION = 5000
 
 #initial population
 def init_population():
@@ -29,11 +29,11 @@ def fitness(chromosome):
   score = 0
   max = num_list[0]
   for i in range(1, len(num_list)):
-    if max <= num_list[i]:
+    if max < num_list[i]:
       score += 1
       max = num_list[i]
     else:
-      score -= 10
+      score -= 1
   for num in num_list:
     if num > 9:
       score -= num
