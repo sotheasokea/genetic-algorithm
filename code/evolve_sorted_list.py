@@ -40,9 +40,9 @@ def fitness(chromosome):
   return score
 
 #tournament selection
-def selection(population):
+def tournament_selection(population):
   
-  chosen_indices = random.sample(range(len(population)), random.randint(3, 10))
+  chosen_indices = random.sample(range(len(population)), 3)
   best_index = chosen_indices[0]
   best_score = fitness(population[best_index])
   for i in chosen_indices[1:]:
