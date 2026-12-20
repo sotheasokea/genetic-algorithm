@@ -1,5 +1,6 @@
 '''Task assignment,Assign 8 tasks with different durations to 3 workers so the busiest worker has the least work. Integer encoding, minimizing the maximum'''
 import random
+import itertools
 
 POPULATION_SIZE = 20
 TASK = [5, 10, 8, 2, 8, 9, 7, 1]
@@ -99,4 +100,27 @@ def main_genetic_algorithm():
   print(f"worker0 : {w0} hours, worker1 : {w1} hours, worker2 : {w2} hours")
   print("Busiest worker hours: ",max(w0, max(w1, w2)),"hours")
 
+#brute force
+def brute_force_algorithm():
+  best_cost = float("inf")
+  best_chromosome = None
+  count_best = 0
+
+  for chromosome in itertools.product(range(3), repeat=CHROMOSOME_SIZE):
+    cost = fitness(chromosome)
+    if cost < best_cost:
+      best_cost = cost
+      best_chromosome = chromosome
+      count_best = 1
+    elif cost == best_cost:
+      count_best += 1
+
+  print("Best cost:", best_cost)
+  print("Best chromosome:", best_chromosome)
+  print("Worker hours:", total_working_hours(best_chromosome))
+  print("Number of optimal assignments:", count_best)
+
+print("============ Genetic Algorithm ===============")
 main_genetic_algorithm()
+print("\n============ Brute force Algorithm ===============")
+brute_force_algorithm()
