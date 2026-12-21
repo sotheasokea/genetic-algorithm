@@ -15,16 +15,21 @@ def init_population():
 def decode(chromosome):
   return int(chromosome, 2)
 
+# def fitness(chromosome):
+#   gene = chromosome[0]
+#   score= 0
+#   for i in range(1, CHROMOSOME_SIZE):
+#     if gene == chromosome[i]:
+#       score -= 1
+#     else:
+#       score += 1
+#     gene = chromosome[i]
+#   return 100000*score + (decode(chromosome) - 65535)
 def fitness(chromosome):
-  gene = chromosome[0]
-  score= 0
-  for i in range(1, CHROMOSOME_SIZE):
-    if gene == chromosome[i]:
-      score -= 1
-    else:
-      score += 1
-    gene = chromosome[i]
-  return 100000*score + (decode(chromosome) - 65535)
+  return sum(
+    chromosome[i] != chromosome[i - 1]
+    for i in range(1, CHROMOSOME_SIZE)
+  )
 
 def tournament_selection(population):
   chosen_indice = random.sample(range(len(population)), 3)
