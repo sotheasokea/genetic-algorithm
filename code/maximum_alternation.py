@@ -15,6 +15,7 @@ def init_population():
 def decode(chromosome):
   return int(chromosome, 2)
 
+'''This fitness is correct when the exercise ask for the alternative number and prefer larger number. However, the just want the maximum alternative, larger number isn't required here'''
 # def fitness(chromosome):
 #   gene = chromosome[0]
 #   score= 0
@@ -25,6 +26,7 @@ def decode(chromosome):
 #       score += 1
 #     gene = chromosome[i]
 #   return 100000*score + (decode(chromosome) - 65535)
+
 def fitness(chromosome):
   return sum(
     chromosome[i] != chromosome[i - 1]
